@@ -74,11 +74,7 @@ npx expo start
 
 Scan the QR code with Expo Go on Android or iOS, or press `w` for the web preview.
 
-To publish a new Android download, push a version tag; GitHub Actions builds the APK and attaches it to a release ([`release.yml`](.github/workflows/release.yml)):
-
-```bash
-git tag v0.1.1 && git push origin v0.1.1
-```
+To publish a new Android download, raise `version` in `package.json` (and `app.json`) and push to `main`. GitHub Actions builds the APK and publishes it as release `v<version>` ([`release.yml`](.github/workflows/release.yml)).
 
 Store builds go through EAS (profiles are in [`eas.json`](eas.json)):
 

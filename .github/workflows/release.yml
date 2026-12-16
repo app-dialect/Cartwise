@@ -1,16 +1,39 @@
 name: Release
 
-# Push a tag like v0.1.0 to build the Android APK and publish it on the
-# Releases page. The README's download link always points at the latest one.
+# Builds the Android APK and publishes it on the Releases page whenever the
+# "version" in package.json is new (no release named v<version> yet).
+# The README's download link always points at the latest release.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      exists: ${{ steps.v.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
   android:
+    needs: check
+    if: needs.check.outputs.exists == 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -33,6 +56,8 @@ jobs:
       - run: cp android/app/build/outputs/apk/release/app-release.apk Cartwise.apk
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ needs.check.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Cartwise ${{ needs.check.outputs.tag }}
           files: Cartwise.apk
           generate_release_notes: true
-          prerelease: false

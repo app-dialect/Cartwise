@@ -2,7 +2,7 @@
 
 ## 0.1.0 (preview), 2026-12-16
 
-- Downloadable Android APK on the Releases page, built by GitHub Actions on every version tag.
+- Downloadable Android APK on the Releases page, built by GitHub Actions for every new version.
 
 - Search once across Zepto, Blinkit and Swiggy Instamart (demo catalogue).
 - Cheapest / Fastest toggle.
