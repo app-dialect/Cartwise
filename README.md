@@ -11,8 +11,9 @@
 [![CI](https://github.com/app-dialect/Cartwise/actions/workflows/ci.yml/badge.svg)](https://github.com/app-dialect/Cartwise/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Status: preview](https://img.shields.io/badge/status-preview-orange)
+[![Download APK](https://img.shields.io/github/v/release/app-dialect/Cartwise?include_prereleases&label=download%20APK&color=1B8A3A&logo=android)](https://github.com/app-dialect/Cartwise/releases/latest/download/Cartwise.apk)
 
-[Features](#-features) · [How it decides](#-how-it-decides) · [Run it](#-run-it) · [Roadmap](#-roadmap) · [Privacy](#-privacy) · [Contribute](#-contributing)
+[**⬇️ Download for Android**](https://github.com/app-dialect/Cartwise/releases/latest/download/Cartwise.apk) · [Features](#-features) · [Install](#-install) · [How it decides](#-how-it-decides) · [Run it](#-run-it-developers) · [Roadmap](#-roadmap) · [Privacy](#-privacy) · [Contribute](#-contributing)
 
 <br>
 
@@ -41,6 +42,20 @@ Daily groceries in India now come from three apps that all deliver in minutes, a
 | 🔒 **Your money stays with you** | You pay inside each platform's own app with your saved UPI or card. Cartwise never sees or stores payment details. |
 | 📱 **Android and iOS** | One React Native codebase, built with Expo. |
 
+## 📲 Install
+
+### Android
+
+1. On your phone, tap **[Download Cartwise.apk](https://github.com/app-dialect/Cartwise/releases/latest/download/Cartwise.apk)** (or pick a version on the [Releases page](https://github.com/app-dialect/Cartwise/releases)).
+2. Open the downloaded file. If Android asks, allow your browser or Files app to **install unknown apps**.
+3. Tap **Install**, then open Cartwise.
+
+The preview APK is signed with a development key, so Play Protect may show a warning; tap **Install anyway**. A Play Store release will come with a proper signing key.
+
+### iPhone
+
+Apple doesn't allow installing apps from a download link. Cartwise for iPhone will come through **TestFlight** and then the **App Store**. Until then, developers can run it with Expo Go (see [Run it](#-run-it-developers)).
+
 ## 🧠 How it decides
 
 1. Each platform is queried in parallel for the search and for its delivery terms at your pincode (ETA, delivery fee, free-delivery threshold, handling fee). One platform failing never hides the others.
@@ -50,7 +65,7 @@ Daily groceries in India now come from three apps that all deliver in minutes, a
 
 The logic lives in [`src/compare.ts`](src/compare.ts) and [`src/matching.ts`](src/matching.ts) and has no UI dependencies.
 
-## 🚀 Run it
+## 🚀 Run it (developers)
 
 ```bash
 npm install
@@ -58,6 +73,12 @@ npx expo start
 ```
 
 Scan the QR code with Expo Go on Android or iOS, or press `w` for the web preview.
+
+To publish a new Android download, push a version tag; GitHub Actions builds the APK and attaches it to a release ([`release.yml`](.github/workflows/release.yml)):
+
+```bash
+git tag v0.1.1 && git push origin v0.1.1
+```
 
 Store builds go through EAS (profiles are in [`eas.json`](eas.json)):
 

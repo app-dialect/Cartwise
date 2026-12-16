@@ -2,6 +2,8 @@
 
 ## 0.1.0 (preview), 2026-12-16
 
+- Downloadable Android APK on the Releases page, built by GitHub Actions on every version tag.
+
 - Search once across Zepto, Blinkit and Swiggy Instamart (demo catalogue).
 - Cheapest / Fastest toggle.
 - Cart planner that includes delivery and handling fees and only splits when it saves money.
